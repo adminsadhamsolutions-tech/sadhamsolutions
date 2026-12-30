@@ -13,6 +13,8 @@ const meta = (key: 'name' | 'property', name: string, value: string) =>
 /** Sets title, description, canonical URL and optional structured data for a page. */
 export function useSeo(title: string, description: string, path: string, jsonLd?: object) {
   const data = jsonLd ? JSON.stringify(jsonLd) : '';
+  // During pre-rendering there is no browser, so hand the details to the build script.
+  if (typeof window === 'undefined') (globalThis as { __seo?: unknown }).__seo = { title, description, path };
   useEffect(() => {
     document.title = title;
     meta('name', 'description', description);
