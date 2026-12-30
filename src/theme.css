@@ -1,0 +1,35 @@
+:root{
+  --bg:#05070a; --surface:#0c0f15; --ink:#ffffff; --soft:#c2c7d2; --muted:#aab0bc;
+  --line:rgba(255,255,255,.10); --accent:#f8bd36; --glass:rgba(255,255,255,.035);
+  --g1:#ffe08a; --g2:#f8bd36; --g3:#e59a12; --beam:1; color-scheme:dark;
+}
+:root[data-theme='light']{
+  --bg:#faf7f0; --surface:#ffffff; --ink:#14161c; --soft:#353c4a; --muted:#545c6b;
+  --line:rgba(20,22,28,.13); --accent:#855700; --glass:rgba(255,255,255,.75);
+  --g1:#9a6500; --g2:#855700; --g3:#6f4800; --beam:.6; color-scheme:light;
+}
+/* one setting controls the size of all text and spacing */
+html{scroll-behavior:smooth;font-size:clamp(14px,calc(11.5px + .22vw),16px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.display{font-family:'Outfit',system-ui,sans-serif;letter-spacing:-.01em}
+.gold-text{background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.12em}
+.card{background:var(--surface);border:1px solid var(--line);transition:transform .3s,border-color .3s,box-shadow .3s}
+.card:hover{transform:translateY(-6px);border-color:#f8bd36;box-shadow:0 24px 50px -28px rgba(248,189,54,.65)}
+.btn-gold{background:linear-gradient(#ffc845,#f3b12a);color:#0b0d10;font-weight:700}
+.btn-gold:hover{filter:brightness(1.08)}
+
+/* hanging tags */
+@keyframes swing{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.hang{transform-origin:top center;animation:swing 6s ease-in-out infinite}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.rise{animation:rise .7s cubic-bezier(.22,1,.36,1) both}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.marquee{animation:marquee 30s linear infinite}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hang,.rise,.marquee{animation:none}
+}
+
+.card{transition:transform .45s cubic-bezier(.22,1,.36,1),border-color .45s,box-shadow .45s}
+.btn-gold{transition:transform .35s cubic-bezier(.22,1,.36,1),filter .35s}
+.btn-gold:hover{transform:translateY(-2px)}

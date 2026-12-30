@@ -1,268 +1,179 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Phone, MapPin, MessageCircle, Send } from 'lucide-react';
+import { Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
+import { LaserBackground } from './LaserBackground';
+import { services } from '../data/services';
+
+const PHONE = '+91 63626 76484';
+const EMAIL = 'admin@sadhamsolutions.com';
+const WHATSAPP = 'https://wa.me/916362676484';
+
+const contactInfo = [
+  { icon: Phone, label: 'Phone', value: PHONE, link: 'tel:+916362676484' },
+  { icon: Mail, label: 'Email', value: EMAIL, link: `mailto:${EMAIL}` },
+  { icon: MapPin, label: 'Address', value: 'Hosur, India. Serving clients worldwide.', link: 'https://www.google.com/maps/search/?api=1&query=Hosur' },
+];
+
+const empty = { name: '', email: '', phone: '', service: '', message: '' };
+const ease = [0.22, 1, 0.36, 1] as const;
+const field =
+  'w-full rounded-xl border border-[var(--line)] bg-[var(--bg)] px-4 py-3 text-base  text-[var(--ink)] placeholder:text-[#6f7685] transition focus:border-[#f8bd36] focus:outline-none focus:ring-4 focus:ring-[#f8bd36]/15';
+const label = 'mb-2 block text-sm font-semibold text-[var(--soft)]';
+const heading = "display";
 
 export const Contact: React.FC = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    service: '',
-    message: '',
-  });
+  const [form, setForm] = useState(empty);
+  const [opened, setOpened] = useState(false);
 
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
+  ) => {
     const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
+    setForm((prev) => ({ ...prev, [name]: value }));
+    setOpened(false);
   };
 
+  // Opens WhatsApp with the enquiry filled in. The visitor presses send there.
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Simulate form submission
-    console.log('Form submitted:', formData);
-    setSubmitted(true);
-    setTimeout(() => {
-      setSubmitted(false);
-      setFormData({ name: '', email: '', phone: '', service: '', message: '' });
-    }, 3000);
+    const text = [
+      'New enquiry from the website',
+      `Name: ${form.name}`,
+      `Email: ${form.email}`,
+      `Phone: ${form.phone}`,
+      `Service: ${form.service}`,
+      `Message: ${form.message}`,
+    ].join('\n');
+    window.open(`${WHATSAPP}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+    setOpened(true);
   };
 
-  const contactInfo = [
-    {
-      icon: <Phone size={24} />,
-      label: 'Phone',
-      value: '+91 63626 76484',
-      link: 'tel:+916362676484',
-    },
-    {
-      icon: <Mail size={24} />,
-      label: 'Email',
-      value: 'adminsadhamsolutions.com',
-      link: 'mailto:adminsadhamsolutions.com',
-    },
-    {
-      icon: <MapPin size={24} />,
-      label: 'Address',
-      value: 'HOSUR',
-    },
-  ];
-
-  const whatsappNumber = '+91 6362676484';
-  const whatsappLink = `https://wa.me/${whatsappNumber.replace(/\D/g, '')}`;
-
   return (
-    <section id="contact" className="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
-      <div className="max-w-7xl mx-auto">
-        {/* Header */}
+    <section
+      id="contact"
+      className="relative scroll-mt-20 overflow-hidden bg-[var(--bg)] px-4 py-16 text-[var(--ink)] sm:px-6 lg:scroll-mt-24 lg:px-8 lg:py-20 xl:px-[5vw]"
+    >
+      <LaserBackground />
+
+      <div className="relative">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          transition={{ duration: 0.7, ease }}
+          className="mb-12 text-center"
         >
-          <h2 className="section-title">Get In Touch</h2>
-          <p className="section-subtitle mx-auto">
+          <p className="inline-flex items-center gap-3 rounded-full border border-[#f8bd36]/30 bg-[var(--glass)] px-5 py-2 text-sm font-semibold tracking-[0.16em]">
+            <span className="h-2 w-2 rounded-full bg-[#f8bd36]" />
+            CONTACT US
+          </p>
+          <h2 className={`${heading} mt-6 text-4xl font-bold leading-[1.1] sm:text-4xl lg:text-5xl`}>
+            Get In{' '}
+            <span className="gold-text">
+              Touch
+            </span>
+          </h2>
+          <p className="mx-auto mt-5 max-w-2xl text-lg text-[var(--muted)]">
             Have questions or ready to start your next project? We'd love to hear from you.
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-12">
-          {/* Contact Form */}
+        <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:gap-10">
+          {/* Form */}
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="bg-white rounded-xl shadow-lg p-8"
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: 0.7, ease }}
+            className="rounded-3xl border border-[#f8bd36]/30 bg-[var(--surface)] p-5 shadow-[0_30px_80px_-40px_rgba(248,189,54,0.6)] sm:p-8"
           >
-            <h3 className="text-2xl font-bold text-gray-900 mb-6">Send us a Message</h3>
+            <h3 className={`${heading} mb-6 text-2xl font-semibold text-[var(--accent)]`}>Send us a Message</h3>
 
-            <form onSubmit={handleSubmit} className="space-y-4">
-              {/* Name */}
+            <form onSubmit={handleSubmit} className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
-                  Full Name
-                </label>
-                <input
-                  type="text"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  required
-                  className="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-blue-600 focus:outline-none transition-colors duration-300"
-                  placeholder="John Doe"
-                />
+                <label htmlFor="c-name" className={label}>Full Name</label>
+                <input id="c-name" name="name" type="text" autoComplete="name" required value={form.name} onChange={handleChange} placeholder="Your name" className={field} />
               </div>
-
-              {/* Email */}
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
-                  Email Address
-                </label>
-                <input
-                  type="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  required
-                  className="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-blue-600 focus:outline-none transition-colors duration-300"
-                  placeholder="john@example.com"
-                />
+                <label htmlFor="c-phone" className={label}>Phone Number</label>
+                <input id="c-phone" name="phone" type="tel" autoComplete="tel" required value={form.phone} onChange={handleChange} placeholder="Your phone number" className={field} />
               </div>
-
-              {/* Phone */}
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
-                  Phone Number
-                </label>
-                <input
-                  type="tel"
-                  name="phone"
-                  value={formData.phone}
-                  onChange={handleChange}
-                  required
-                  className="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-blue-600 focus:outline-none transition-colors duration-300"
-                  placeholder="+91 63626 76484"
-                />
+                <label htmlFor="c-email" className={label}>Email Address</label>
+                <input id="c-email" name="email" type="email" autoComplete="email" required value={form.email} onChange={handleChange} placeholder="you@example.com" className={field} />
               </div>
-
-              {/* Service */}
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
-                  Service Interested In
-                </label>
-                <select
-                  name="service"
-                  value={formData.service}
-                  onChange={handleChange}
-                  required
-                  className="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-blue-600 focus:outline-none transition-colors duration-300"
-                >
+                <label htmlFor="c-service" className={label}>Service Interested In</label>
+                <select id="c-service" name="service" required value={form.service} onChange={handleChange} className={`${field} `}>
                   <option value="">Select a service</option>
-                  <option value="website">Website Development</option>
-                  <option value="app">App Development</option>
-                  <option value="design">Logo Design</option>
-                  <option value="marketing">Digital Marketing</option>
-                  <option value="construction">Construction Services</option>
-                  <option value="painting">Painting Services</option>
+                  {services.map((s) => (
+                    <option key={s.slug} value={s.title}>{s.title}</option>
+                  ))}
                 </select>
               </div>
-
-              {/* Message */}
-              <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
-                  Message
-                </label>
-                <textarea
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  required
-                  rows={5}
-                  className="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-blue-600 focus:outline-none transition-colors duration-300 resize-none"
-                  placeholder="Tell us about your project..."
-                />
+              <div className="sm:col-span-2">
+                <label htmlFor="c-message" className={label}>Message</label>
+                <textarea id="c-message" name="message" required rows={5} value={form.message} onChange={handleChange} placeholder="Tell us about your project..." className={`${field} resize-none`} />
               </div>
 
-              {/* Submit Button */}
-              <motion.button
+              <button
                 type="submit"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="w-full btn-primary flex items-center justify-center space-x-2 py-3"
+                className="flex h-14 items-center justify-center gap-3 bg-gradient-to-b from-[#ffc845] to-[#f3b12a] text-lg font-bold text-[#0b0d10] transition duration-300 [clip-path:polygon(14px_0,100%_0,calc(100%-14px)_100%,0_100%)] hover:brightness-110 sm:col-span-2"
               >
                 <Send size={20} />
-                <span>Send Message</span>
-              </motion.button>
+                Send on WhatsApp
+              </button>
 
-              {/* Success Message */}
-              {submitted && (
-                <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0 }}
-                  className="p-4 bg-green-100 text-green-700 rounded-lg font-semibold text-center"
-                >
-                  ✓ Message sent successfully! We'll be in touch soon.
-                </motion.div>
+              {opened && (
+                <p role="status" className="rounded-xl border border-[#f8bd36]/40 bg-[#f8bd36]/10 p-4 text-center font-semibold text-[var(--accent)] sm:col-span-2">
+                  WhatsApp is opening. Press send there to reach us.
+                </p>
               )}
             </form>
           </motion.div>
 
-          {/* Contact Information & Social */}
+          {/* Details */}
           <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="space-y-8"
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: 0.7, delay: 0.15, ease }}
+            className="flex flex-col gap-4"
           >
-            {/* Contact Info Cards */}
-            <div className="space-y-4">
-              {contactInfo.map((info, index) => (
-                <motion.a
-                  key={index}
-                  href={info.link}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.1 * index }}
-                  whileHover={{ x: 10 }}
-                  className="bg-white rounded-lg p-6 shadow-lg hover:shadow-xl transition-shadow duration-300 block"
-                >
-                  <div className="flex items-start space-x-4">
-                    <div className="flex-shrink-0 text-blue-600">
-                      {info.icon}
-                    </div>
-                    <div>
-                      <h4 className="font-bold text-gray-900">{info.label}</h4>
-                      <p className="text-gray-600 mt-1">{info.value}</p>
-                    </div>
-                  </div>
-                </motion.a>
-              ))}
+            {contactInfo.map(({ icon: Icon, label: title, value, link }) => (
+              <a
+                key={title}
+                href={link}
+                target={title === 'Address' ? '_blank' : undefined}
+                rel="noopener noreferrer"
+                className="group flex items-center gap-4 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 transition duration-300 hover:translate-x-2 hover:border-[#f8bd36]/60"
+              >
+                <span className="shrink-0 rounded-xl bg-[#f8bd36]/10 p-3 text-[var(--accent)] transition-colors group-hover:bg-[#f8bd36] group-hover:text-[#0b0d10]">
+                  <Icon size={24} />
+                </span>
+                <span className="min-w-0">
+                  <span className={`${heading} block text-lg font-semibold`}>{title}</span>
+                  <span className="block break-words text-[var(--muted)]">{value}</span>
+                </span>
+              </a>
+            ))}
+
+            <div className="grid grid-cols-2 gap-3">
+              <a href="tel:+916362676484" className="flex items-center justify-center gap-2 rounded-xl border border-[#f8bd36]/60 px-4 py-4 font-bold text-[var(--accent)] transition hover:bg-[#f8bd36]/10">
+                <Phone size={18} /> Call Us
+              </a>
+              <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 rounded-xl bg-[#1faa53] px-4 py-4 font-bold transition hover:brightness-110">
+                <MessageCircle size={18} /> WhatsApp
+              </a>
             </div>
 
-            {/* Quick Contact Buttons */}
-            <div className="space-y-3 pt-4 border-t border-gray-200">
-              <h4 className="font-bold text-gray-900">Quick Contact</h4>
-              <div className="grid grid-cols-2 gap-3">
-                <motion.a
-                  href="tel:+91 63626 76484"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="flex items-center justify-center space-x-2 bg-blue-600 text-white px-4 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors duration-300"
-                >
-                  <Phone size={18} />
-                  <span>Call Us</span>
-                </motion.a>
-                <motion.a
-                  href={whatsappLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="flex items-center justify-center space-x-2 bg-green-600 text-white px-4 py-3 rounded-lg font-semibold hover:bg-green-700 transition-colors duration-300"
-                >
-                  <MessageCircle size={18} />
-                  <span>WhatsApp</span>
-                </motion.a>
-              </div>
-            </div>
-
-            {/* Map or Additional Content */}
-            <motion.div
-              whileHover={{ scale: 1.02 }}
-              className="bg-gradient-to-br from-blue-600 to-blue-800 rounded-lg p-8 text-white"
-            >
-              <h4 className="font-bold text-lg mb-3">Available 24/7</h4>
-              <p className="text-blue-100">
-                Our team is ready to assist you with any inquiries or project requirements. We typically respond within 2 hours.
+            <div className="flex-1 rounded-3xl bg-gradient-to-br from-[#ffd25e] to-[#eda71e] p-7 text-[#0b0d10]">
+              <h4 className={`${heading} text-2xl font-bold`}>Available 24/7</h4>
+              <p className="mt-3 text-lg font-medium">
+                Our team is ready to assist you with any inquiries or project requirements. We
+                typically respond within 2 hours.
               </p>
-            </motion.div>
+            </div>
           </motion.div>
         </div>
       </div>

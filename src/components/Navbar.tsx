@@ -1,98 +1,115 @@
-import React, { useState } from 'react';
-import { Menu, X } from 'lucide-react';
-import logo from '../assets/logo.png';
-
-export const Navbar: React.FC = () => {
-  const [isOpen, setIsOpen] = useState(false);
+import React, { useEffect, useState } from 'react';
+import { ArrowRight, Menu, X } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
+import { ThemeToggle } from './ThemeToggle';
+import logo from '../assets/logo-mark.png';
 
 const navItems = [
   { label: 'Home', href: '/' },
   { label: 'Services', href: '/#services' },
-  { label: 'Our Projects', href: '/projects' },
   { label: 'About', href: '/#about' },
+  { label: 'Portfolio', href: '/projects' },
+  { label: 'Blog', href: '/blog' },
   { label: 'Contact', href: '/#contact' },
 ];
 
-  const handleNavClick = () => {
-    setIsOpen(false);
-  };
+export const Navbar: React.FC = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  const { pathname, hash } = useLocation();
+  const active = pathname === '/' ? `/${hash}` : pathname.startsWith('/blog') ? '/blog' : pathname.startsWith('/services') ? '/#services' : pathname;
+
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 10);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const select = () => setIsOpen(false);
 
   return (
-    <nav className="fixed top-0 left-0 w-full bg-white shadow-md z-50">
-      <div className="mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* TOP BAR */}
-        <div className="flex justify-between items-center h-16 md:h-20">
+    <nav
+      className={`fixed left-0 top-0 z-50 w-full border-b transition-[background-color,border-color,box-shadow] duration-300 ${
+        scrolled
+          ? 'border-[#f8bd36]/25 bg-[var(--bg)] shadow-[0_10px_30px_rgba(0,0,0,0.5)]'
+          : 'border-[var(--line)] bg-[var(--bg)]'
+      }`}
+    >
+      <div className="mx-auto flex h-20 w-full items-center justify-between px-5 sm:px-8 lg:h-[76px] xl:px-[5vw]">
+        {/* LOGO */}
+        <Link to="/" onClick={select} className="flex shrink-0 items-center gap-3">
+          <img src={logo} alt="Sadham Solutions" className="h-14 w-14 rounded-full" />
+          <span className="display hidden text-xl font-extrabold text-[var(--accent)] sm:block">
+            SADHAM <span className="text-[var(--ink)]">SOLUTIONS</span>
+          </span>
+        </Link>
 
-          {/* LOGO */}
-          <a href="#home" className="flex-shrink-0">
-            <img
-              src={logo}
-              alt="logo"
-              className="h-10 md:h-14 w-auto"
-            />
-          </a>
-
-          {/* DESKTOP MENU */}
-          <div className="hidden md:flex items-center gap-8">
-            {navItems.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                className="text-gray-700 hover:text-blue-600 font-medium transition"
-              >
-                {item.label}
-              </a>
-            ))}
-          </div>
-
-          {/* CTA BUTTON - DESKTOP */}
-          <a
-            href="#contact"
-            className="hidden md:block bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700 transition font-medium"
-          >
-            Get Started
-          </a>
-
-          {/* MOBILE MENU BUTTON */}
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden p-2 text-gray-700 hover:text-blue-600"
-            aria-label="Toggle menu"
-          >
-            {isOpen ? <X size={28} /> : <Menu size={28} />}
-          </button>
+        {/* DESKTOP MENU */}
+        <div className="hidden h-full items-center gap-6 lg:flex xl:gap-12">
+          {navItems.map((item) => (
+            <Link
+              key={item.label}
+              to={item.href}
+              onClick={select}
+              className={`relative flex h-full items-center text-base font-medium transition-colors duration-300 after:absolute after:inset-x-0 after:bottom-4 after:h-[3px] after:origin-left after:rounded-full after:bg-[#f8bd36] after:transition-transform after:duration-300 hover:text-[var(--accent)] hover:after:scale-x-100 ${
+                active === item.href ? 'text-[var(--accent)] after:scale-x-100' : 'text-[var(--ink)] after:scale-x-0'
+              }`}
+            >
+              {item.label}
+            </Link>
+          ))}
         </div>
+
+        <div className="ml-auto mr-2 lg:mx-0">
+          <ThemeToggle />
+        </div>
+
+        {/* CTA - DESKTOP */}
+        <a
+          href="/#contact"
+          className="hidden h-12 items-center gap-3 [clip-path:polygon(12px_0,100%_0,calc(100%-12px)_100%,0_100%)] bg-gradient-to-b from-[#ffc845] to-[#f3b12a] px-6 text-base font-semibold text-[#0b0d10] transition hover:brightness-110 lg:inline-flex"
+        >
+          Get Started <ArrowRight size={19} />
+        </a>
+
+        {/* MOBILE BUTTON */}
+        <button
+          type="button"
+          onClick={() => setIsOpen(!isOpen)}
+          className="p-2 text-[var(--ink)] hover:text-[var(--accent)] lg:hidden"
+          aria-label="Toggle menu"
+          aria-expanded={isOpen}
+        >
+          {isOpen ? <X size={28} /> : <Menu size={28} />}
+        </button>
       </div>
 
       {/* MOBILE MENU */}
       {isOpen && (
-        <div className="md:hidden bg-white border-t border-gray-200 shadow-lg w-full max-h-[calc(100vh-64px)] overflow-y-auto">
-          <div className="px-4 py-4 space-y-3">
-
-            {navItems.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                onClick={handleNavClick}
-                className="block text-gray-700 py-3 px-4 hover:text-blue-600 hover:bg-blue-50 rounded-lg font-medium transition"
-              >
-                {item.label}
-              </a>
-            ))}
-
-            <a
-              href="#contact"
-              onClick={handleNavClick}
-              className="block bg-blue-600 text-white text-center py-3 px-4 rounded-lg font-medium hover:bg-blue-700 transition mt-4 w-full"
+        <div className="max-h-[calc(100vh-80px)] overflow-y-auto border-t border-[var(--line)] bg-[var(--bg)] px-5 py-4 lg:hidden">
+          {navItems.map((item) => (
+            <Link
+              key={item.label}
+              to={item.href}
+              onClick={select}
+              className={`block rounded-lg px-4 py-3 font-medium hover:bg-white/5 ${
+                active === item.href ? 'text-[var(--accent)]' : 'text-[var(--ink)]'
+              }`}
             >
-              Get Started
-            </a>
-
-          </div>
+              {item.label}
+            </Link>
+          ))}
+          <a
+            href="/#contact"
+            onClick={() => setIsOpen(false)}
+            className="mt-3 block [clip-path:polygon(12px_0,100%_0,calc(100%-12px)_100%,0_100%)] bg-[#f8bd36] px-4 py-3 text-center font-semibold text-[#0b0d10]"
+          >
+            Get Started
+          </a>
         </div>
       )}
-
     </nav>
   );
 };

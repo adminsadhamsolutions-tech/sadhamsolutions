@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useSeo } from '../hooks/useSeo';
 import { ExternalLink, Globe, Phone, Sparkles, CheckCircle2, ArrowUpRight, Laptop } from 'lucide-react';
 
 interface Project {
@@ -79,6 +80,7 @@ const clientProjects: Project[] = [
 
 export const ProjectsPage: React.FC = () => {
   const [loadedImages, setLoadedImages] = useState<Record<number, boolean>>({});
+  useSeo('Portfolio | Sadham Solutions', 'Websites and web platforms built by Sadham Solutions.', '/projects');
 
   const handleImageError = (fallbackUrl: string, target: HTMLImageElement) => {
     if (!target.dataset.triedBackup) {
@@ -91,27 +93,27 @@ export const ProjectsPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 pt-28 pb-20 relative">
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)] pt-28 pb-20 relative">
       
       {/* Subtle Light 3D Ambient Glows */}
-      <div className="absolute top-20 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-blue-100/70 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute top-[60%] right-0 w-[500px] h-[500px] bg-indigo-50/80 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute top-20 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-[#f8bd36]/15 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute top-[60%] right-0 w-[500px] h-[500px] bg-[#f8bd36]/10 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Header Section */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-semibold uppercase tracking-wider mb-5 shadow-sm">
-            <Sparkles size={14} className="text-blue-600 animate-pulse" /> Live Client Portfolio
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[var(--surface)] border border-[#f8bd36]/40 text-[var(--accent)] text-xs font-semibold uppercase tracking-wider mb-5 shadow-sm">
+            <Sparkles size={14} className="text-[var(--accent)] animate-pulse" /> Live Client Portfolio
           </div>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 mb-6">
-            Our Featured <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">Projects</span>
+          <h1 className="text-4xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[var(--ink)] mb-6">
+            Our Featured <span className="gold-text">Projects</span>
           </h1>
 
-          <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
+          <p className="text-[var(--muted)] text-base sm:text-lg leading-relaxed">
             Discover real-world websites, web applications, and digital platforms built by{' '}
-            <span className="text-slate-900 font-semibold">Sadham Solutions</span>. Click any card to launch the live website.
+            <span className="text-[var(--ink)] font-semibold">Sadham Solutions</span>. Click any card to launch the live website.
           </p>
         </div>
 
@@ -125,7 +127,7 @@ export const ProjectsPage: React.FC = () => {
             return (
               <div
                 key={project.id}
-                className="group relative bg-white rounded-3xl p-3 border border-slate-200/90 shadow-[0_10px_30px_rgba(0,0,0,0.04)] hover:shadow-[0_20px_45px_rgba(37,99,235,0.14)] hover:-translate-y-2 transition-all duration-500 flex flex-col justify-between"
+                className="group relative bg-[var(--surface)] rounded-3xl p-3 border border-[var(--line)] shadow-[0_10px_30px_rgba(0,0,0,0.04)] hover:shadow-[0_20px_45px_rgba(37,99,235,0.14)] hover:-translate-y-2 transition-all duration-500 flex flex-col justify-between"
               >
                 <div>
                   {/* Image & Live Browser Frame */}
@@ -150,7 +152,7 @@ export const ProjectsPage: React.FC = () => {
                     />
 
                     {/* Category Glass Tag */}
-                    <span className="absolute bottom-3 left-3 bg-white/95 backdrop-blur-md text-blue-700 text-xs font-bold px-3 py-1 rounded-full shadow-sm border border-slate-100">
+                    <span className="absolute bottom-3 left-3 bg-white/95 backdrop-blur-md text-[#855700] text-xs font-bold px-3 py-1 rounded-full shadow-sm border border-slate-100">
                       {project.category}
                     </span>
 
@@ -159,7 +161,7 @@ export const ProjectsPage: React.FC = () => {
                       href={project.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="absolute bottom-3 right-3 p-2.5 rounded-full bg-blue-600 text-white shadow-md group-hover:bg-blue-700 group-hover:scale-110 transition-all"
+                      className="absolute bottom-3 right-3 p-2.5 rounded-full bg-[#f8bd36] text-[#0b0d10] shadow-md group-hover:bg-[#ffc845] group-hover:scale-110 transition-all"
                       title="Open Live Site"
                     >
                       <ArrowUpRight size={16} />
@@ -168,10 +170,10 @@ export const ProjectsPage: React.FC = () => {
 
                   {/* Text Details */}
                   <div className="px-3 pt-5 pb-3">
-                    <h3 className="text-xl font-bold text-slate-900 mb-2 group-hover:text-blue-600 transition-colors">
+                    <h3 className="text-xl font-bold text-[var(--ink)] mb-2 group-hover:text-[var(--accent)] transition-colors">
                       {project.title}
                     </h3>
-                    <p className="text-slate-600 text-sm leading-relaxed mb-4">
+                    <p className="text-[var(--muted)] text-sm leading-relaxed mb-4">
                       {project.description}
                     </p>
 
@@ -180,7 +182,7 @@ export const ProjectsPage: React.FC = () => {
                       {project.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="bg-slate-100 text-slate-600 text-[11px] font-semibold px-2.5 py-1 rounded-md"
+                          className="bg-[var(--glass)] text-[var(--muted)] text-[11px] font-semibold px-2.5 py-1 rounded-md"
                         >
                           {tag}
                         </span>
@@ -195,7 +197,7 @@ export const ProjectsPage: React.FC = () => {
                     href={project.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow-md shadow-blue-500/20 transition-all active:scale-[0.98]"
+                    className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl btn-gold text-sm font-bold shadow-md shadow-[#f8bd36]/20 transition-all active:scale-[0.98]"
                   >
                     <Laptop size={16} /> Visit Live Website <ExternalLink size={14} />
                   </a>
@@ -206,36 +208,36 @@ export const ProjectsPage: React.FC = () => {
         </div>
 
         {/* Light Theme Contact Banner */}
-        <div className="rounded-3xl bg-gradient-to-r from-blue-600 to-indigo-700 p-8 sm:p-12 text-white shadow-xl shadow-blue-600/10">
+        <div className="rounded-3xl bg-gradient-to-r from-[#ffd25e] to-[#eda71e] p-8 sm:p-12 text-[#0b0d10] shadow-xl">
           <div className="max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
             <div>
-              <span className="inline-block px-3 py-1 rounded-full bg-white/20 text-white text-xs font-bold uppercase tracking-wider mb-3 backdrop-blur-sm">
+              <span className="inline-block px-3 py-1 rounded-full bg-black/10 text-xs font-bold uppercase tracking-wider mb-3 backdrop-blur-sm">
                 Sadham Solutions
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-white mb-3">
+              <h2 className="text-2xl sm:text-3xl font-extrabold mb-3">
                 Have a project in mind? Let’s talk.
               </h2>
-              <p className="text-blue-100 text-sm sm:text-base max-w-xl mb-4">
-                We deliver high-speed Websites, custom ERP & Billing software, and complete commercial painting services.
+              <p className="text-[#2a2005] text-sm sm:text-base max-w-xl mb-4">
+                We build fast websites, custom ERP and billing software, and run SEO for your business.
               </p>
 
-              <div className="flex flex-wrap justify-center md:justify-start gap-4 text-xs font-semibold text-blue-50">
-                <span className="flex items-center gap-1.5"><CheckCircle2 size={16} className="text-blue-200" /> Professional Websites</span>
-                <span className="flex items-center gap-1.5"><CheckCircle2 size={16} className="text-blue-200" /> ERP & Billing Systems</span>
-                <span className="flex items-center gap-1.5"><CheckCircle2 size={16} className="text-blue-200" /> Painting Services</span>
+              <div className="flex flex-wrap justify-center md:justify-start gap-4 text-xs font-semibold text-[#2a2005]">
+                <span className="flex items-center gap-1.5"><CheckCircle2 size={16} className="text-[#2a2005]" /> Professional Websites</span>
+                <span className="flex items-center gap-1.5"><CheckCircle2 size={16} className="text-[#2a2005]" /> ERP & Billing Systems</span>
+                <span className="flex items-center gap-1.5"><CheckCircle2 size={16} className="text-[#2a2005]" /> SEO Services</span>
               </div>
             </div>
 
             <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
               <a
                 href="tel:6362676484"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white text-blue-700 hover:bg-blue-50 font-bold transition shadow-md active:scale-95 whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white text-[#0b0d10] hover:bg-[#fff6dc] font-bold transition shadow-md active:scale-95 whitespace-nowrap"
               >
                 <Phone size={18} /> Call: 63626 76484
               </a>
               <a
                 href="/#contact"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-blue-800/60 hover:bg-blue-800 text-white font-bold border border-white/20 transition active:scale-95 whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#0b0d10] text-[#ffd25e] font-bold transition active:scale-95 whitespace-nowrap"
               >
                 <Globe size={18} /> Contact Us
               </a>
